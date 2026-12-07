@@ -28,3 +28,20 @@ function custom_blocks_register_blocks() {
 	wp_register_block_types_from_metadata_collection( __DIR__ . '/build', __DIR__ . '/build/blocks-manifest.php' );
 }
 add_action( 'init', 'custom_blocks_register_blocks' );
+
+/**
+ * Register custom Gutenberg block category.
+ */
+function custom_blocks_register_category( $categories, $post ) {
+	array_unshift(
+		$categories,
+		array(
+			'slug' => 'custom-blocks',
+			'title' => __( 'Custom Blocks', 'custom-blocks' ),
+			'icon' => 'admin-customizer',
+		)
+	);
+
+	return $categories;
+}
+add_filter( 'block_categories_all', 'custom_blocks_register_category', 10, 2 );

@@ -300,7 +300,7 @@ module.exports = window["wp"]["i18n"];
   \******************************************/
 (module) {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"learning/simple-text-block","version":"0.1.0","title":"Simple Text Block","category":"learning-blocks","icon":"smiley","description":"Example block scaffolded with Create Block tool.","example":{},"supports":{"html":false,"color":{"text":true,"background":true},"typography":{"fontSize":true}},"attributes":{"title":{"type":"string","default":"Your title"},"description":{"type":"string","default":"Your description"},"alignment":{"type":"string","default":"left"}},"textdomain":"simple-text-block","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"custom/simple-text-block","version":"0.1.0","title":"Simple Text Block","category":"custom-blocks","icon":"smiley","description":"Example block scaffolded with Create Block tool.","example":{},"supports":{"html":false,"color":{"text":true,"background":true},"typography":{"fontSize":true}},"attributes":{"title":{"type":"string","default":"Your title"},"description":{"type":"string","default":"Your description"},"alignment":{"type":"string","default":"left"}},"textdomain":"simple-text-block","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css"}');
 
 /***/ }
 

@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "custom/feature-item",
+	"version": "0.1.0",
+	"title": "Feature Item",
+	"category": "custom-blocks",
+	"icon": "star-filled",
+	"description": "An individual feature with an icon, title and description.",
+	"textdomain": "custom-blocks",
+	"parent": [
+		"custom/feature-section"
+	],
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"icon": {
+			"type": "string",
+			"default": "⚡"
+		},
+		"title": {
+			"type": "string",
+			"default": "Feature Title"
+		},
+		"description": {
+			"type": "string",
+			"default": "Describe this feature."
+		}
+	}
+}

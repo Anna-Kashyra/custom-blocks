@@ -1,0 +1,55 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "custom/feature-section",
+	"version": "0.1.0",
+	"title": "Feature Section",
+	"category": "custom-blocks",
+	"icon": "cover",
+	"description": "A flexible section with image, content and feature items.",
+	"textdomain": "custom-blocks",
+	"supports": {
+		"html": false,
+		"color": {
+			"text": true,
+			"background": true
+		},
+		"spacing": {
+			"padding": true,
+			"margin": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "Our advantages"
+		},
+		"title": {
+			"type": "string",
+			"default": "Powerful Features for Your Website"
+		},
+		"description": {
+			"type": "string",
+			"default": "Create amazing websites with flexible and reusable Gutenberg blocks."
+		},
+		"imageId": {
+			"type": "number"
+		},
+		"imageUrl": {
+			"type": "string"
+		},
+		"imageAlt": {
+			"type": "string"
+		},
+		"layout": {
+			"type": "string",
+			"default": "image-left"
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css"
+}

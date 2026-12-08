@@ -13,16 +13,26 @@ import { useBlockProps, RichText } from '@wordpress/block-editor';
  *
  * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-edit-save/#save
  *
+ * @param {Object} props Block save props.
  * @return {Element} Element to render.
  */
-export default function save( { attributes } ) {
-	const { title, description, alignment } = attributes;
+export default function save( props ) {
+	const { attributes } = props;
+
+	const {
+		title,
+		description,
+		alignment,
+		titleColor,
+		descriptionColor,
+		titleFontSize,
+		descriptionFontSize,
+	} = attributes;
 
 	const blockProps = useBlockProps.save( {
 		style: {
-			textAlign: alignment
+			textAlign: alignment,
 		},
-		className: 'section'
 	} );
 
 	return (
@@ -30,11 +40,19 @@ export default function save( { attributes } ) {
 			<div className="container">
 				<RichText.Content
 					tagName="h2"
+					style={{
+						color: titleColor || undefined,
+						fontSize: titleFontSize || undefined,
+					}}
 					value={title}
 				/>
 
 				<RichText.Content
 					tagName="p"
+					style={{
+						color: descriptionColor || undefined,
+						fontSize: descriptionFontSize || undefined,
+					}}
 					value={description}
 				/>
 			</div>

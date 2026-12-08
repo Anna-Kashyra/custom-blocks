@@ -6,5 +6,5 @@
 		'wp-components',
 		'wp-i18n'
 	),
-	'version' => '45f54d6d542f21564166'
+	'version' => 'c73f76c88f1ff02d29fa'
 );

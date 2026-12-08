@@ -4,7 +4,11 @@
  *
  * @see https://developer.wordpress.org/block-editor/reference-guides/packages/packages-block-editor/#useblockprops
  */
-import { useBlockProps, RichText } from '@wordpress/block-editor';
+import {
+	InnerBlocks,
+	RichText,
+	useBlockProps,
+} from '@wordpress/block-editor';
 
 /**
  * The save function defines the way in which the different attributes should
@@ -16,27 +20,54 @@ import { useBlockProps, RichText } from '@wordpress/block-editor';
  * @return {Element} Element to render.
  */
 export default function save( { attributes } ) {
-	const { title, description, alignment } = attributes;
+	const {
+		eyebrow,
+		title,
+		description,
+		imageUrl,
+		imageAlt,
+		layout,
+	} = attributes;
 
 	const blockProps = useBlockProps.save( {
-		style: {
-			textAlign: alignment
-		},
-		className: 'section'
+		className: `feature-section feature-section--${layout}`,
 	} );
 
 	return (
 		<section {...blockProps}>
 			<div className="container">
-				<RichText.Content
-					tagName="h2"
-					value={title}
-				/>
+				{imageUrl && (
+					<div className="feature-section__media">
+						<img
+							src={imageUrl}
+							alt={imageAlt}
+						/>
+					</div>
+				)}
 
-				<RichText.Content
-					tagName="p"
-					value={description}
-				/>
+				<div className="feature-section__content">
+					<RichText.Content
+						tagName="p"
+						className="feature-section__eyebrow"
+						value={eyebrow}
+					/>
+
+					<RichText.Content
+						tagName="h2"
+						className="feature-section__title"
+						value={title}
+					/>
+
+					<RichText.Content
+						tagName="p"
+						className="feature-section__description"
+						value={description}
+					/>
+
+					<div className="feature-section__items">
+						<InnerBlocks.Content />
+					</div>
+				</div>
 			</div>
 		</section>
 	);

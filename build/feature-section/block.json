@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "title": "Feature Section",
   "category": "custom-blocks",
-  "icon": "cover",
+  "icon": "columns",
   "description": "A flexible section with image, content and feature items.",
   "textdomain": "custom-blocks",
   "supports": {

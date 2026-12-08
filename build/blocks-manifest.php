@@ -28,9 +28,12 @@ return array(
 			),
 			'description' => array(
 				'type' => 'string',
-				'default' => 'Describe this feature.'
+				'default' => 'Describe this feature'
 			)
-		)
+		),
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css'
 	),
 	'feature-section' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
@@ -39,7 +42,7 @@ return array(
 		'version' => '0.1.0',
 		'title' => 'Feature Section',
 		'category' => 'custom-blocks',
-		'icon' => 'cover',
+		'icon' => 'columns',
 		'description' => 'A flexible section with image, content and feature items.',
 		'textdomain' => 'custom-blocks',
 		'supports' => array(
@@ -102,11 +105,14 @@ return array(
 		'supports' => array(
 			'html' => false,
 			'color' => array(
-				'text' => true,
 				'background' => true
 			),
 			'typography' => array(
 				'fontSize' => true
+			),
+			'spacing' => array(
+				'padding' => true,
+				'margin' => true
 			)
 		),
 		'attributes' => array(
@@ -121,6 +127,20 @@ return array(
 			'alignment' => array(
 				'type' => 'string',
 				'default' => 'left'
+			),
+			'titleColor' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'descriptionColor' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'titleFontSize' => array(
+				'type' => 'string'
+			),
+			'descriptionFontSize' => array(
+				'type' => 'string'
 			)
 		),
 		'textdomain' => 'simple-text-block',

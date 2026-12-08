@@ -11,11 +11,14 @@
   "supports": {
     "html": false,
     "color": {
-      "text": true,
       "background": true
     },
     "typography": {
       "fontSize": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": true
     }
   },
   "attributes": {
@@ -30,6 +33,20 @@
     "alignment": {
       "type": "string",
       "default": "left"
+    },
+    "titleColor": {
+      "type": "string",
+      "default": ""
+    },
+    "descriptionColor": {
+      "type": "string",
+      "default": ""
+    },
+    "titleFontSize": {
+      "type": "string"
+    },
+    "descriptionFontSize": {
+      "type": "string"
     }
   },
   "textdomain": "simple-text-block",

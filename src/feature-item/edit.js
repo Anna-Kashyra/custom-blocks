@@ -12,7 +12,7 @@ import { __ } from '@wordpress/i18n';
  */
 import { useBlockProps, RichText, InspectorControls } from '@wordpress/block-editor';
 
-import { PanelBody, SelectControl } from '@wordpress/components';
+import { PanelBody, TextControl } from '@wordpress/components';
 /**
  * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
  * Those files can contain any CSS code that gets applied to the editor.
@@ -30,54 +30,53 @@ import './editor.scss';
  * @return {Element} Element to render.
  */
 export default function Edit( { attributes, setAttributes } ) {
-	const { title, description, alignment } = attributes;
+	const { icon, title, description } = attributes;
 
 	const blockProps = useBlockProps( {
-		style: {
-			textAlign: alignment
-		},
-		className: 'section'
+		className: 'feature-item'
 	} );
 
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={__( 'Text Settings', 'simple-text-block' )}>
-					<SelectControl
-						label={__( 'Text Alignment', 'simple-text-block' )}
-						value={alignment}
-						options={[
-							{ label: 'Left', value: 'left' },
-							{ label: 'Center', value: 'center' },
-							{ label: 'Right', value: 'right' }
-						]}
-						onChange={( newAlignment ) =>
-							setAttributes( { alignment: newAlignment } )
+				<PanelBody title="Feature Settings">
+					<TextControl
+						label="Icon"
+						value={icon}
+						onChange={( value ) =>
+							setAttributes( { icon: value } )
 						}
+						help="Enter an emoji or a symbol."
 					/>
 				</PanelBody>
 			</InspectorControls>
-			<section {...blockProps}>
-				<div className="container">
+			<div {...blockProps}>
+				<div className="feature-item__icon">
+					{icon}
+				</div>
+
+				<div className="feature-item__content">
 					<RichText
-						tagName="h2"
+						tagName="h3"
+						className="feature-item__title"
 						value={title}
-						onChange={( newTitle ) =>
-							setAttributes( { title: newTitle } )
+						onChange={( value ) =>
+							setAttributes( { title: value } )
 						}
-						placeholder="Enter title..."
+						placeholder="Enter feature title..."
 					/>
 
 					<RichText
 						tagName="p"
+						className="feature-item__description"
 						value={description}
-						onChange={( newDescription ) =>
-							setAttributes( { description: newDescription } )
+						onChange={( value ) =>
+							setAttributes( { description: value } )
 						}
-						placeholder="Enter description..."
+						placeholder="Enter feature description..."
 					/>
 				</div>
-			</section>
+			</div>
 		</>
 	);
 }

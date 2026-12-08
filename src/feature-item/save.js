@@ -16,28 +16,31 @@ import { useBlockProps, RichText } from '@wordpress/block-editor';
  * @return {Element} Element to render.
  */
 export default function save( { attributes } ) {
-	const { title, description, alignment } = attributes;
+	const { icon, title, description } = attributes;
 
 	const blockProps = useBlockProps.save( {
-		style: {
-			textAlign: alignment
-		},
-		className: 'section'
+		className: 'feature-item',
 	} );
 
 	return (
-		<section {...blockProps}>
-			<div className="container">
+		<div {...blockProps}>
+			<div className="feature-item__icon">
+				{icon}
+			</div>
+
+			<div className="feature-item__content">
 				<RichText.Content
-					tagName="h2"
+					tagName="h3"
+					className="feature-item__title"
 					value={title}
 				/>
 
 				<RichText.Content
 					tagName="p"
+					className="feature-item__description"
 					value={description}
 				/>
 			</div>
-		</section>
+		</div>
 	);
 }

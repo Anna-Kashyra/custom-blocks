@@ -10,9 +10,23 @@ import { __ } from '@wordpress/i18n';
  *
  * @see https://developer.wordpress.org/block-editor/reference-guides/packages/packages-block-editor/#useblockprops
  */
-import { useBlockProps, RichText, InspectorControls } from '@wordpress/block-editor';
+import {
+	BlockControls,
+	InnerBlocks,
+	InspectorControls,
+	MediaUpload,
+	MediaUploadCheck,
+	RichText,
+	useBlockProps,
+} from '@wordpress/block-editor';
 
-import { PanelBody, SelectControl } from '@wordpress/components';
+import {
+	Button,
+	PanelBody,
+	SelectControl,
+	ToolbarGroup,
+	ToolbarButton,
+} from '@wordpress/components';
 /**
  * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
  * Those files can contain any CSS code that gets applied to the editor.
@@ -29,53 +43,219 @@ import './editor.scss';
  *
  * @return {Element} Element to render.
  */
+
+const ALLOWED_BLOCKS = [
+	'custom/feature-item',
+];
+
+const TEMPLATE = [
+	[
+		'custom/feature-item',
+		{
+			icon: '⚡',
+			title: 'Easy to Use',
+			description: 'Create content quickly and easily.',
+		},
+	],
+	[
+		'custom/feature-item',
+		{
+			icon: '🎨',
+			title: 'Flexible Design',
+			description: 'Customize your website to match your brand.',
+		},
+	],
+	[
+		'custom/feature-item',
+		{
+			icon: '🚀',
+			title: 'High Performance',
+			description: 'Build fast and efficient websites.',
+		},
+	],
+];
+
 export default function Edit( { attributes, setAttributes } ) {
-	const { title, description, alignment } = attributes;
+	const {
+		eyebrow,
+		title,
+		description,
+		imageId,
+		imageUrl,
+		imageAlt,
+		layout,
+	} = attributes;
 
 	const blockProps = useBlockProps( {
-		style: {
-			textAlign: alignment
-		},
-		className: 'section'
+		className: `feature-section feature-section--${layout} section`,
 	} );
+
+	const onSelectImage = ( media ) => {
+		setAttributes( {
+			imageId: media.id,
+			imageUrl: media.url,
+			imageAlt: media.alt || '',
+		} );
+	};
+
+	const removeImage = () => {
+		setAttributes( {
+			imageId: undefined,
+			imageUrl: '',
+			imageAlt: '',
+		} );
+	};
 
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={__( 'Text Settings', 'simple-text-block' )}>
+				<PanelBody title="Section Settings">
 					<SelectControl
-						label={__( 'Text Alignment', 'simple-text-block' )}
-						value={alignment}
+						label="Image Position"
+						value={layout}
 						options={[
-							{ label: 'Left', value: 'left' },
-							{ label: 'Center', value: 'center' },
-							{ label: 'Right', value: 'right' }
+							{
+								label: 'Image Left',
+								value: 'image-left',
+							},
+							{
+								label: 'Image Right',
+								value: 'image-right',
+							},
 						]}
-						onChange={( newAlignment ) =>
-							setAttributes( { alignment: newAlignment } )
+						onChange={( value ) =>
+							setAttributes( { layout: value } )
 						}
 					/>
 				</PanelBody>
+
+				<PanelBody title="Section Image">
+					<MediaUploadCheck>
+						<MediaUpload
+							onSelect={onSelectImage}
+							allowedTypes={[ 'image' ]}
+							value={imageId}
+							render={( { open } ) => (
+								<Button
+									variant="secondary"
+									onClick={open}
+								>
+									{imageUrl
+										? 'Replace Image'
+										: 'Select Image'
+									}
+								</Button>
+							)}
+						/>
+					</MediaUploadCheck>
+
+					{imageUrl && (
+						<div className="feature-section__image-preview">
+							<img
+								src={imageUrl}
+								alt={imageAlt}
+							/>
+
+							<Button
+								variant="tertiary"
+								isDestructive
+								onClick={removeImage}
+							>
+								Remove Image
+							</Button>
+						</div>
+					)}
+				</PanelBody>
 			</InspectorControls>
-			<section {...blockProps}>
-				<div className="container">
-					<RichText
-						tagName="h2"
-						value={title}
-						onChange={( newTitle ) =>
-							setAttributes( { title: newTitle } )
+
+			<BlockControls>
+				<ToolbarGroup>
+					<ToolbarButton
+						icon="align-left"
+						title="Image on the left"
+						isActive={layout === 'image-left'}
+						onClick={() =>
+							setAttributes( { layout: 'image-left' } )
 						}
-						placeholder="Enter title..."
 					/>
 
-					<RichText
-						tagName="p"
-						value={description}
-						onChange={( newDescription ) =>
-							setAttributes( { description: newDescription } )
+					<ToolbarButton
+						icon="align-right"
+						title="Image on the right"
+						isActive={layout === 'image-right'}
+						onClick={() =>
+							setAttributes( { layout: 'image-right' } )
 						}
-						placeholder="Enter description..."
 					/>
+				</ToolbarGroup>
+			</BlockControls>
+
+			<section {...blockProps}>
+				<div className="container">
+					<div className="feature-section__media">
+						{imageUrl ? (
+							<img
+								src={imageUrl}
+								alt={imageAlt}
+							/>
+						) : (
+							<MediaUploadCheck>
+								<MediaUpload
+									onSelect={onSelectImage}
+									allowedTypes={[ 'image' ]}
+									value={imageId}
+									render={( { open } ) => (
+										<Button
+											variant="secondary"
+											onClick={open}
+										>
+											Select Image
+										</Button>
+									)}
+								/>
+							</MediaUploadCheck>
+						)}
+					</div>
+
+					<div className="feature-section__content">
+						<RichText
+							tagName="p"
+							className="feature-section__eyebrow"
+							value={eyebrow}
+							onChange={( value ) =>
+								setAttributes( { eyebrow: value } )
+							}
+							placeholder="Enter eyebrow..."
+						/>
+
+						<RichText
+							tagName="h2"
+							className="feature-section__title"
+							value={title}
+							onChange={( value ) =>
+								setAttributes( { title: value } )
+							}
+							placeholder="Enter section title..."
+						/>
+
+						<RichText
+							tagName="p"
+							className="feature-section__description"
+							value={description}
+							onChange={( value ) =>
+								setAttributes( { description: value } )
+							}
+							placeholder="Enter section description..."
+						/>
+
+						<div className="feature-section__items">
+							<InnerBlocks
+								allowedBlocks={ALLOWED_BLOCKS}
+								template={TEMPLATE}
+								templateLock={false}
+							/>
+						</div>
+					</div>
 				</div>
 			</section>
 		</>

@@ -15,12 +15,19 @@ return array(
 			'custom/feature-section'
 		),
 		'supports' => array(
-			'html' => false
+			'html' => false,
+			'spacing' => array(
+				'padding' => true
+			)
 		),
 		'attributes' => array(
 			'icon' => array(
 				'type' => 'string',
 				'default' => '⚡'
+			),
+			'iconSize' => array(
+				'type' => 'string',
+				'default' => '32px'
 			),
 			'title' => array(
 				'type' => 'string',
@@ -29,6 +36,42 @@ return array(
 			'description' => array(
 				'type' => 'string',
 				'default' => 'Describe this feature'
+			),
+			'titleColor' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'descriptionColor' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'titleFontSize' => array(
+				'type' => 'string',
+				'default' => '24px'
+			),
+			'descriptionFontSize' => array(
+				'type' => 'string',
+				'default' => '16px'
+			),
+			'backgroundColor' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'borderColor' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'borderWidth' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'borderStyle' => array(
+				'type' => 'string',
+				'default' => 'solid'
+			),
+			'borderRadius' => array(
+				'type' => 'number',
+				'default' => 0
 			)
 		),
 		'editorScript' => 'file:./index.js',
@@ -48,15 +91,11 @@ return array(
 		'supports' => array(
 			'html' => false,
 			'color' => array(
-				'text' => true,
 				'background' => true
 			),
 			'spacing' => array(
 				'padding' => true,
 				'margin' => true
-			),
-			'typography' => array(
-				'fontSize' => true
 			)
 		),
 		'attributes' => array(
@@ -64,13 +103,41 @@ return array(
 				'type' => 'string',
 				'default' => 'Our advantages'
 			),
+			'eyebrowColor' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'eyebrowFontSize' => array(
+				'type' => 'string',
+				'default' => '14px'
+			),
 			'title' => array(
 				'type' => 'string',
 				'default' => 'Powerful Features for Your Website'
 			),
+			'titleColor' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'titleFontSize' => array(
+				'type' => 'string',
+				'default' => '32px'
+			),
 			'description' => array(
 				'type' => 'string',
 				'default' => 'Create amazing websites with flexible and reusable Gutenberg blocks.'
+			),
+			'descriptionColor' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'descriptionFontSize' => array(
+				'type' => 'string',
+				'default' => '16px'
+			),
+			'textAlignment' => array(
+				'type' => 'string',
+				'default' => 'left'
 			),
 			'imageId' => array(
 				'type' => 'number'
@@ -84,6 +151,22 @@ return array(
 			'layout' => array(
 				'type' => 'string',
 				'default' => 'image-left'
+			),
+			'imageWidth' => array(
+				'type' => 'number',
+				'default' => 100
+			),
+			'imageBorderRadius' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'itemsColumns' => array(
+				'type' => 'number',
+				'default' => 3
+			),
+			'itemsGap' => array(
+				'type' => 'number',
+				'default' => 24
 			)
 		),
 		'editorScript' => 'file:./index.js',

@@ -32,7 +32,7 @@ export default function save( props ) {
 	const blockProps = useBlockProps.save( {
 		style: {
 			textAlign: alignment,
-		},
+		}
 	} );
 
 	return (

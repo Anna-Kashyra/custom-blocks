@@ -15,32 +15,65 @@ import { useBlockProps, RichText } from '@wordpress/block-editor';
  *
  * @return {Element} Element to render.
  */
+
 export default function save( { attributes } ) {
-	const { icon, title, description } = attributes;
+	const {
+		icon,
+		iconSize,
+		title,
+		description,
+		titleColor,
+		descriptionColor,
+		titleFontSize,
+		descriptionFontSize,
+		backgroundColor,
+		borderColor,
+		borderWidth,
+		borderStyle,
+		borderRadius,
+	} = attributes;
 
 	const blockProps = useBlockProps.save( {
 		className: 'feature-item',
+		style: {
+			backgroundColor: backgroundColor || undefined,
+			borderColor: borderColor || undefined,
+			borderWidth: `${borderWidth}px`,
+			borderStyle: borderWidth > 0 ? borderStyle : 'none',
+			borderRadius: `${borderRadius}px`,
+		},
 	} );
 
 	return (
 		<div {...blockProps}>
-			<div className="feature-item__icon">
+			<div
+				className="feature-item__icon"
+				style={{
+					fontSize: iconSize,
+				}}
+			>
 				{icon}
 			</div>
 
-			<div className="feature-item__content">
-				<RichText.Content
-					tagName="h3"
-					className="feature-item__title"
-					value={title}
-				/>
+			<RichText.Content
+				tagName="h3"
+				className="feature-item__title"
+				value={title}
+				style={{
+					color: titleColor || undefined,
+					fontSize: titleFontSize || undefined,
+				}}
+			/>
 
-				<RichText.Content
-					tagName="p"
-					className="feature-item__description"
-					value={description}
-				/>
-			</div>
+			<RichText.Content
+				tagName="p"
+				className="feature-item__description"
+				value={description}
+				style={{
+					color: descriptionColor || undefined,
+					fontSize: descriptionFontSize || undefined,
+				}}
+			/>
 		</div>
 	);
 }

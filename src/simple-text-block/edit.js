@@ -60,7 +60,7 @@ export default function Edit( props ) {
 	const blockProps = useBlockProps( {
 		style: {
 			textAlign: alignment,
-		},
+		}
 	} );
 
 	return (

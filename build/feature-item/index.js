@@ -45,58 +45,235 @@ __webpack_require__.r(__webpack_exports__);
  *
  * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-edit-save/#edit
  *
+ * @param {Object} props Block edit props.
  * @return {Element} Element to render.
  */
 
 function Edit({
   attributes,
-  setAttributes
+  setAttributes,
+  clientId
 }) {
   const {
     icon,
+    iconSize,
     title,
-    description
+    description,
+    titleColor,
+    descriptionColor,
+    titleFontSize,
+    descriptionFontSize,
+    backgroundColor,
+    borderColor,
+    borderWidth,
+    borderStyle,
+    borderRadius
   } = attributes;
+  const [themeColors] = (0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.useSettings)('color.palette');
+  const controlId = `feature-item-${clientId}`;
+  const updateFontSize = (attribute, value) => {
+    setAttributes({
+      [attribute]: typeof value === 'number' ? `${value}px` : value || ''
+    });
+  };
   const blockProps = (0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.useBlockProps)({
-    className: 'feature-item'
+    className: 'feature-item',
+    style: {
+      backgroundColor: backgroundColor || undefined,
+      borderColor: borderColor || undefined,
+      borderWidth: `${borderWidth}px`,
+      borderStyle: borderWidth > 0 ? borderStyle : 'none',
+      borderRadius: `${borderRadius}px`
+    }
   });
+  const iconOptions = [{
+    label: '⚡ Lightning',
+    value: '⚡'
+  }, {
+    label: '⭐ Star',
+    value: '⭐'
+  }, {
+    label: '🚀 Rocket',
+    value: '🚀'
+  }, {
+    label: '💡 Light bulb',
+    value: '💡'
+  }, {
+    label: '🎯 Target',
+    value: '🎯'
+  }, {
+    label: '❤️ Heart',
+    value: '❤️'
+  }, {
+    label: '🔥 Fire',
+    value: '🔥'
+  }, {
+    label: '✓ Check',
+    value: '✓'
+  }];
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.InspectorControls, {
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
-        title: "Feature Settings",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TextControl, {
-          label: "Icon",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.InspectorControls, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+        title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Icon Settings', 'custom-blocks'),
+        initialOpen: true,
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Icon', 'custom-blocks'),
           value: icon,
+          options: iconOptions,
           onChange: value => setAttributes({
             icon: value
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Icon Size (px)', 'custom-blocks'),
+          value: parseInt(iconSize, 10) || 32,
+          onChange: value => setAttributes({
+            iconSize: `${value}px`
           }),
-          help: "Enter an emoji or a symbol."
-        })
-      })
+          min: 16,
+          max: 96,
+          step: 2
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+        title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Title Appearance', 'custom-blocks'),
+        initialOpen: false,
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.BaseControl, {
+          id: `${controlId}-title-color`,
+          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Title Color', 'custom-blocks'),
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ColorPalette, {
+            colors: themeColors || [],
+            disableCustomColors: true,
+            value: titleColor,
+            onChange: value => setAttributes({
+              titleColor: value || ''
+            })
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.BaseControl, {
+          id: `${controlId}-title-font-size`,
+          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Title Font Size', 'custom-blocks'),
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.FontSizePicker, {
+            value: titleFontSize,
+            withSlider: true,
+            fallbackFontSize: 24,
+            onChange: value => updateFontSize('titleFontSize', value)
+          })
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+        title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Description Appearance', 'custom-blocks'),
+        initialOpen: false,
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.BaseControl, {
+          id: `${controlId}-description-color`,
+          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Description Color', 'custom-blocks'),
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ColorPalette, {
+            colors: themeColors || [],
+            disableCustomColors: true,
+            value: descriptionColor,
+            onChange: value => setAttributes({
+              descriptionColor: value || ''
+            })
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.BaseControl, {
+          id: `${controlId}-description-font-size`,
+          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Description Font Size', 'custom-blocks'),
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.FontSizePicker, {
+            value: descriptionFontSize,
+            withSlider: true,
+            fallbackFontSize: 16,
+            onChange: value => updateFontSize('descriptionFontSize', value)
+          })
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+        title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Item Appearance', 'custom-blocks'),
+        initialOpen: false,
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.BaseControl, {
+          id: `${controlId}-background-color`,
+          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Background Color', 'custom-blocks'),
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ColorPalette, {
+            colors: themeColors || [],
+            disableCustomColors: true,
+            value: backgroundColor,
+            onChange: value => setAttributes({
+              backgroundColor: value || ''
+            })
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.BaseControl, {
+          id: `${controlId}-border-color`,
+          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Border Color', 'custom-blocks'),
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ColorPalette, {
+            colors: themeColors || [],
+            disableCustomColors: true,
+            value: borderColor,
+            onChange: value => setAttributes({
+              borderColor: value || ''
+            })
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Border Width (px)', 'custom-blocks'),
+          value: borderWidth,
+          onChange: value => setAttributes({
+            borderWidth: value
+          }),
+          min: 0,
+          max: 10,
+          step: 1
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Border Style', 'custom-blocks'),
+          value: borderStyle,
+          options: [{
+            label: 'Solid',
+            value: 'solid'
+          }, {
+            label: 'Dashed',
+            value: 'dashed'
+          }, {
+            label: 'Dotted',
+            value: 'dotted'
+          }],
+          onChange: value => setAttributes({
+            borderStyle: value
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Border Radius (px)', 'custom-blocks'),
+          value: borderRadius,
+          onChange: value => setAttributes({
+            borderRadius: value
+          }),
+          min: 0,
+          max: 50,
+          step: 1
+        })]
+      })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
       ...blockProps,
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
         className: "feature-item__icon",
+        style: {
+          fontSize: iconSize
+        },
         children: icon
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-        className: "feature-item__content",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
-          tagName: "h3",
-          className: "feature-item__title",
-          value: title,
-          onChange: value => setAttributes({
-            title: value
-          }),
-          placeholder: "Enter feature title..."
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
-          tagName: "p",
-          className: "feature-item__description",
-          value: description,
-          onChange: value => setAttributes({
-            description: value
-          }),
-          placeholder: "Enter feature description..."
-        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
+        tagName: "h3",
+        className: "feature-item__title",
+        value: title,
+        onChange: value => setAttributes({
+          title: value
+        }),
+        style: {
+          color: titleColor || undefined,
+          fontSize: titleFontSize || undefined
+        },
+        placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Enter title...', 'custom-blocks')
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
+        tagName: "p",
+        className: "feature-item__description",
+        value: description,
+        onChange: value => setAttributes({
+          description: value
+        }),
+        style: {
+          color: descriptionColor || undefined,
+          fontSize: descriptionFontSize || undefined
+        },
+        placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Enter description...', 'custom-blocks')
       })]
     })]
   });
@@ -189,28 +366,53 @@ function save({
 }) {
   const {
     icon,
+    iconSize,
     title,
-    description
+    description,
+    titleColor,
+    descriptionColor,
+    titleFontSize,
+    descriptionFontSize,
+    backgroundColor,
+    borderColor,
+    borderWidth,
+    borderStyle,
+    borderRadius
   } = attributes;
   const blockProps = _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.useBlockProps.save({
-    className: 'feature-item'
+    className: 'feature-item',
+    style: {
+      backgroundColor: backgroundColor || undefined,
+      borderColor: borderColor || undefined,
+      borderWidth: `${borderWidth}px`,
+      borderStyle: borderWidth > 0 ? borderStyle : 'none',
+      borderRadius: `${borderRadius}px`
+    }
   });
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
     ...blockProps,
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
       className: "feature-item__icon",
+      style: {
+        fontSize: iconSize
+      },
       children: icon
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
-      className: "feature-item__content",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.RichText.Content, {
-        tagName: "h3",
-        className: "feature-item__title",
-        value: title
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.RichText.Content, {
-        tagName: "p",
-        className: "feature-item__description",
-        value: description
-      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.RichText.Content, {
+      tagName: "h3",
+      className: "feature-item__title",
+      value: title,
+      style: {
+        color: titleColor || undefined,
+        fontSize: titleFontSize || undefined
+      }
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.RichText.Content, {
+      tagName: "p",
+      className: "feature-item__description",
+      value: description,
+      style: {
+        color: descriptionColor || undefined,
+        fontSize: descriptionFontSize || undefined
+      }
     })]
   });
 }
@@ -297,7 +499,7 @@ module.exports = window["wp"]["i18n"];
   \*************************************/
 (module) {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"custom/feature-item","version":"0.1.0","title":"Feature Item","category":"custom-blocks","icon":"star-filled","description":"An individual feature with an icon, title and description.","textdomain":"custom-blocks","parent":["custom/feature-section"],"supports":{"html":false},"attributes":{"icon":{"type":"string","default":"⚡"},"title":{"type":"string","default":"Feature Title"},"description":{"type":"string","default":"Describe this feature"}},"editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"custom/feature-item","version":"0.1.0","title":"Feature Item","category":"custom-blocks","icon":"star-filled","description":"An individual feature with an icon, title and description.","textdomain":"custom-blocks","parent":["custom/feature-section"],"supports":{"html":false,"spacing":{"padding":true}},"attributes":{"icon":{"type":"string","default":"⚡"},"iconSize":{"type":"string","default":"32px"},"title":{"type":"string","default":"Feature Title"},"description":{"type":"string","default":"Describe this feature"},"titleColor":{"type":"string","default":""},"descriptionColor":{"type":"string","default":""},"titleFontSize":{"type":"string","default":"24px"},"descriptionFontSize":{"type":"string","default":"16px"},"backgroundColor":{"type":"string","default":""},"borderColor":{"type":"string","default":""},"borderWidth":{"type":"number","default":0},"borderStyle":{"type":"string","default":"solid"},"borderRadius":{"type":"number","default":0}},"editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css"}');
 
 /***/ }
 

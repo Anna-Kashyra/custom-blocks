@@ -11,15 +11,11 @@
 	"supports": {
 		"html": false,
 		"color": {
-			"text": true,
 			"background": true
 		},
 		"spacing": {
 			"padding": true,
 			"margin": true
-		},
-		"typography": {
-			"fontSize": true
 		}
 	},
 	"attributes": {
@@ -27,13 +23,41 @@
 			"type": "string",
 			"default": "Our advantages"
 		},
+		"eyebrowColor": {
+			"type": "string",
+			"default": ""
+		},
+		"eyebrowFontSize": {
+			"type": "string",
+			"default": "14px"
+		},
 		"title": {
 			"type": "string",
 			"default": "Powerful Features for Your Website"
 		},
+		"titleColor": {
+			"type": "string",
+			"default": ""
+		},
+		"titleFontSize": {
+			"type": "string",
+			"default": "32px"
+		},
 		"description": {
 			"type": "string",
 			"default": "Create amazing websites with flexible and reusable Gutenberg blocks."
+		},
+		"descriptionColor": {
+			"type": "string",
+			"default": ""
+		},
+		"descriptionFontSize": {
+			"type": "string",
+			"default": "16px"
+		},
+		"textAlignment": {
+			"type": "string",
+			"default": "left"
 		},
 		"imageId": {
 			"type": "number"
@@ -47,6 +71,22 @@
 		"layout": {
 			"type": "string",
 			"default": "image-left"
+		},
+		"imageWidth": {
+			"type": "number",
+			"default": 100
+		},
+		"imageBorderRadius": {
+			"type": "number",
+			"default": 0
+		},
+		"itemsColumns": {
+			"type": "number",
+			"default": 3
+		},
+		"itemsGap": {
+			"type": "number",
+			"default": 24
 		}
 	},
 	"editorScript": "file:./index.js",

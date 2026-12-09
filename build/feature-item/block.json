@@ -12,12 +12,19 @@
     "custom/feature-section"
   ],
   "supports": {
-    "html": false
+    "html": false,
+    "spacing": {
+      "padding": true
+    }
   },
   "attributes": {
     "icon": {
       "type": "string",
       "default": "⚡"
+    },
+    "iconSize": {
+      "type": "string",
+      "default": "32px"
     },
     "title": {
       "type": "string",
@@ -26,6 +33,42 @@
     "description": {
       "type": "string",
       "default": "Describe this feature"
+    },
+    "titleColor": {
+      "type": "string",
+      "default": ""
+    },
+    "descriptionColor": {
+      "type": "string",
+      "default": ""
+    },
+    "titleFontSize": {
+      "type": "string",
+      "default": "24px"
+    },
+    "descriptionFontSize": {
+      "type": "string",
+      "default": "16px"
+    },
+    "backgroundColor": {
+      "type": "string",
+      "default": ""
+    },
+    "borderColor": {
+      "type": "string",
+      "default": ""
+    },
+    "borderWidth": {
+      "type": "number",
+      "default": 0
+    },
+    "borderStyle": {
+      "type": "string",
+      "default": "solid"
+    },
+    "borderRadius": {
+      "type": "number",
+      "default": 0
     }
   },
   "editorScript": "file:./index.js",
